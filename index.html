@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="DSH Trainer">
+  <title>DSH Trainer</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>DSH Trainer</h1>
+      <p>Textproduktion lernen</p>
+    </div>
+    <button id="themeBtn" class="icon-btn" aria-label="Dark Mode">◐</button>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="card hero">
+        <h2>Dein Lernplan</h2>
+        <p>Übe den festen Aufbau für die DSH-Textproduktion.</p>
+        <div class="progress-box">
+          <div class="progress-label"><span>Fortschritt</span><strong id="progressText">0%</strong></div>
+          <div class="bar"><div id="progressBar"></div></div>
+        </div>
+        <button class="primary" data-open="aufbau">Starten</button>
+      </div>
+
+      <div class="grid">
+        <button class="tile" data-open="aufbau">📚<span>Aufbau</span></button>
+        <button class="tile" data-open="bausteine">🧩<span>Satzbausteine</span></button>
+        <button class="tile" data-open="quiz">🎯<span>Quiz</span></button>
+        <button class="tile" data-open="generator">✍️<span>Text-Generator</span></button>
+        <button class="tile" data-open="pruefung">📝<span>Prüfung</span></button>
+        <button class="tile" data-open="karten">🃏<span>Karteikarten</span></button>
+      </div>
+    </section>
+
+    <section id="aufbau" class="screen">
+      <h2>1. Aufbau</h2>
+      <div class="step-card">
+        <h3>Einleitung</h3>
+        <p><b>Allgemein → Thema → Textinhalt → Gründe/Folgen/Lösungen</b></p>
+        <p>In den letzten Jahren wird immer häufiger über ... diskutiert.</p>
+      </div>
+      <div class="step-card">
+        <h3>Gegenargument</h3>
+        <p><b>Argument → Begründung → Bezug zum Text → Beleg</b></p>
+      </div>
+      <div class="step-card">
+        <h3>Überleitung</h3>
+        <p>Trotz dieser Nachteile sprechen viele Gründe für ...</p>
+      </div>
+      <div class="step-card">
+        <h3>Eigene Argumente</h3>
+        <p><b>Argument → Begründung → Bezug zum Text → Beleg → Zustimmung</b></p>
+      </div>
+      <div class="step-card">
+        <h3>Schluss</h3>
+        <p><b>Zusammenfassung → Meinung → Begründung → Wunsch</b></p>
+      </div>
+      <button class="primary complete">Gelernt</button>
+    </section>
+
+    <section id="bausteine" class="screen">
+      <h2>2. Satzbausteine</h2>
+      <div class="chips">
+        <button data-bank="intro">Einleitung</button>
+        <button data-bank="gegen">Gegenargument</button>
+        <button data-bank="ueber">Überleitung</button>
+        <button data-bank="pro">Eigenes Argument</button>
+        <button data-bank="schluss">Schluss</button>
+      </div>
+      <div id="bankBox" class="card">
+        <p>Wähle einen Bereich aus.</p>
+      </div>
+      <button class="primary complete">Gelernt</button>
+    </section>
+
+    <section id="quiz" class="screen">
+      <h2>3. Quiz</h2>
+      <div class="card">
+        <p><b>Was ist die richtige Reihenfolge für ein eigenes Argument?</b></p>
+        <button class="answer" data-correct="false">Beleg → Meinung → Titel → Schluss</button>
+        <button class="answer" data-correct="true">Argument → Begründung → Bezug → Beleg → Zustimmung</button>
+        <button class="answer" data-correct="false">Einleitung → Schluss → Beispiel</button>
+        <div id="quizFeedback"></div>
+      </div>
+    </section>
+
+    <section id="generator" class="screen">
+      <h2>4. Text-Generator</h2>
+      <label>Thema<input id="topic" value="Tierversuche in der Medizin"></label>
+      <label>Gegenargument<input id="contra" value="das Leiden der Tiere"></label>
+      <label>Für-Argument 1<input id="pro1" value="der medizinische Fortschritt"></label>
+      <label>Für-Argument 2<input id="pro2" value="die Entwicklung sicherer Medikamente"></label>
+      <label>Meinung
+        <select id="opinion">
+          <option value="pro">Vorteile überwiegen</option>
+          <option value="contra">Nachteile überwiegen</option>
+        </select>
+      </label>
+      <button id="makeText" class="primary">Text erstellen</button>
+      <button id="copyText" class="secondary">Kopieren</button>
+      <textarea id="output" placeholder="Hier erscheint dein Text ..."></textarea>
+    </section>
+
+    <section id="pruefung" class="screen">
+      <h2>5. Prüfungssimulation</h2>
+      <div class="card">
+        <p><b>Thema:</b> Sind Tierversuche in der Medizin heute noch notwendig?</p>
+        <p>Schreibe eine Einleitung mit 4 Sätzen.</p>
+      </div>
+      <textarea id="examText" placeholder="In den letzten Jahren ..."></textarea>
+      <button id="checkExam" class="primary">Einleitung prüfen</button>
+      <div id="examFeedback" class="feedback"></div>
+    </section>
+
+    <section id="karten" class="screen">
+      <h2>6. Karteikarten</h2>
+      <div class="flashcard" id="flashcard">
+        <p id="cardQuestion">Was kommt in die Einleitung?</p>
+        <strong id="cardAnswer" hidden>Allgemein → Thema → Textinhalt → Gründe/Folgen/Lösungen</strong>
+      </div>
+      <button id="flipCard" class="primary">Umdrehen</button>
+      <button id="nextCard" class="secondary">Nächste Karte</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button data-open="home">Home</button>
+    <button data-open="aufbau">Aufbau</button>
+    <button data-open="quiz">Quiz</button>
+    <button data-open="generator">Text</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

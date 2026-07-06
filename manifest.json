@@ -1,0 +1,16 @@
+{
+  "name": "DSH Textproduktion Trainer",
+  "short_name": "DSH Trainer",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2563eb",
+  "description": "Interaktives DSH-Lernprogramm für iPhone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
